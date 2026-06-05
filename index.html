@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع محمود عبد العزيز الإسلامي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <div class="logo" onclick="showPage('home', null)">
+    <div class="logo-circle">☽</div>
+    <div class="logo-text">
+      محمود عبد العزيز
+      <span>الموقع الإسلامي الشامل</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><button class="active" onclick="showPage('home',this)">الرئيسية</button></li>
+    <li><button onclick="showPage('quran',this)">القرآن الكريم</button></li>
+    <li><button onclick="showPage('azkar',this)">الأذكار</button></li>
+    <li><button onclick="showPage('prayer',this)">الصلاة</button></li>
+    <li><button onclick="showPage('faq',this)">الفتاوى</button></li>
+  </ul>
+  <div class="nav-right">
+    <button class="dark-toggle" id="dark-btn" onclick="toggleDark()">🌙 ليلي</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-pattern"></div>
+    <div class="bismillah">﷽</div>
+    <h1>مرحباً بكم في رحاب القرآن الكريم</h1>
+    <p class="hero-sub">موقعكم الإسلامي الشامل للقرآن والأذكار والصلاة والمزيد</p>
+    <div class="site-badge">إنشاء محمود عبد العزيز</div>
+  </div>
+
+  <div class="hadith-wrap">
+    <div class="hadith-card">
+      <div class="hadith-label">☀️ حديث اليوم</div>
+      <div class="hadith-text" id="hadith-text">«مَنْ قَالَ سُبْحَانَ اللهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ، حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ البَحْرِ»</div>
+      <div class="hadith-source" id="hadith-source">رواه البخاري ومسلم</div>
+    </div>
+  </div>
+
+  <div class="home-grid">
+    <div class="home-card" onclick="showPage('quran',null)">
+      <span class="hc-icon">📖</span>
+      <h3>القرآن الكريم</h3>
+      <p>تصفح السور والآيات مع التلاوة الصوتية</p>
+    </div>
+    <div class="home-card" onclick="showPage('azkar',null)">
+      <span class="hc-icon">📿</span>
+      <h3>الأذكار والأدعية</h3>
+      <p>أذكار الصباح والمساء والنوم مع السبحة الإلكترونية</p>
+    </div>
+    <div class="home-card" onclick="showPage('prayer',null)">
+      <span class="hc-icon">🕌</span>
+      <h3>مواقيت الصلاة</h3>
+      <p>أوقات الصلاة لمدينتك مع العداد التنازلي للأذان</p>
+    </div>
+    <div class="home-card" onclick="showPage('faq',null)">
+      <span class="hc-icon">💬</span>
+      <h3>الفتاوى والأسئلة</h3>
+      <p>إجابات على الأسئلة الشائعة في الفقه الإسلامي</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ QURAN PAGE ═══════════ -->
+<div id="page-quran" class="page">
+  <div class="section-header">
+    <h1>القرآن الكريم</h1>
+    <p>اقرأ واستمع لكتاب الله — ١١٤ سورة مباركة</p>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="surah-search" placeholder="🔍 ابحث عن سورة بالاسم أو الرقم..." oninput="filterSurahs(this.value)" />
+  </div>
+
+  <div class="surahs-grid" id="surahs-grid"></div>
+
+  <div class="surah-viewer" id="surah-viewer">
+    <div class="viewer-head">
+      <div class="viewer-title" id="viewer-title">سورة الفاتحة</div>
+      <div class="viewer-controls">
+        <select class="reader-select" id="reader-select" onchange="updateAudio()">
+          <option value="ar.alafasy">مشاري العفاسي</option>
+          <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+          <option value="ar.husary">محمود خليل الحصري</option>
+          <option value="ar.minshawi">محمد صديق المنشاوي</option>
+        </select>
+        <button class="btn-back" onclick="closeSurahViewer()">← العودة للسور</button>
+      </div>
+    </div>
+
+    <div class="audio-bar" id="audio-bar">
+      <span class="audio-label">🎧 استمع:</span>
+      <audio id="quran-audio" controls style="flex:1;min-width:0;filter:invert(0.85) hue-rotate(90deg)">
+        متصفحك لا يدعم تشغيل الصوت
+      </audio>
+    </div>
+
+    <div class="ayah-box" id="ayah-box">
+      <div class="loading-msg"><div class="spinner"></div>جاري تحميل الآيات...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ AZKAR PAGE ═══════════ -->
+<div id="page-azkar" class="page">
+  <div class="section-header">
+    <h1>الأذكار والأدعية</h1>
+    <p>حصّن نفسك بذكر الله صباحاً ومساءً</p>
+  </div>
+  <div class="azkar-tabs-wrap">
+    <button class="azkar-tab active" onclick="switchAzkar('morning',this)">🌅 أذكار الصباح</button>
+    <button class="azkar-tab" onclick="switchAzkar('evening',this)">🌆 أذكار المساء</button>
+    <button class="azkar-tab" onclick="switchAzkar('sleep',this)">🌙 أذكار النوم</button>
+    <button class="azkar-tab" onclick="switchAzkar('duaa',this)">🤲 أدعية مأثورة</button>
+  </div>
+  <div class="azkar-list" id="azkar-list"></div>
+</div>
+
+<!-- ═══════════ PRAYER PAGE ═══════════ -->
+<div id="page-prayer" class="page">
+  <div class="prayer-top">
+    <div class="clock-display" id="live-clock">00:00:00</div>
+    <div class="date-display" id="live-date"></div>
+    <div class="city-row">
+      <span style="color:#9dbfa3;font-size:14px;">📍 المدينة:</span>
+      <select id="city-select" onchange="loadPrayerTimes()">
+        <option value="Cairo|EG">القاهرة، مصر</option>
+        <option value="Mecca|SA">مكة المكرمة</option>
+        <option value="Medina|SA">المدينة المنورة</option>
+        <option value="Riyadh|SA">الرياض</option>
+        <option value="Dubai|AE">دبي</option>
+        <option value="Kuwait City|KW">الكويت</option>
+        <option value="Baghdad|IQ">بغداد</option>
+        <option value="Amman|JO">عمان</option>
+        <option value="Beirut|LB">بيروت</option>
+        <option value="Tunis|TN">تونس</option>
+        <option value="Rabat|MA">الرباط</option>
+        <option value="Algiers|DZ">الجزائر</option>
+        <option value="Khartoum|SD">الخرطوم</option>
+        <option value="Doha|QA">الدوحة</option>
+        <option value="Muscat|OM">مسقط</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="next-prayer-box">
+    <div>
+      <div class="np-label">الصلاة القادمة</div>
+      <div class="np-name" id="next-prayer-name">—</div>
+    </div>
+    <div class="np-countdown" id="prayer-countdown">--:--:--</div>
+  </div>
+
+  <div class="prayers-grid" id="prayers-grid">
+    <div class="loading-msg" style="grid-column:1/-1"><div class="spinner"></div>جاري تحميل المواقيت...</div>
+  </div>
+
+  <div class="qibla-section">
+    <div class="qibla-card">
+      <h3>🧭 اتجاه القبلة</h3>
+      <div class="compass">
+        <div class="compass-needle" id="qibla-needle"></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-light)" id="qibla-text">اضغط لتحديد اتجاه القبلة</p>
+      <button class="btn-back" onclick="getQibla()" style="margin-top:12px">📍 تحديد القبلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FAQ PAGE ═══════════ -->
+<div id="page-faq" class="page">
+  <div class="section-header">
+    <h1>الفتاوى والأسئلة الشائعة</h1>
+    <p>إجابات موثوقة على أبرز الأسئلة الشرعية</p>
+  </div>
+  <div class="faq-list" id="faq-list"></div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-ayah">﴿ وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَأَطِيعُوا الرَّسُولَ ﴾</div>
+  <div class="footer-links">
+    <button onclick="showPage('home',null)">الرئيسية</button>
+    <button onclick="showPage('quran',null)">القرآن الكريم</button>
+    <button onclick="showPage('azkar',null)">الأذكار</button>
+    <button onclick="showPage('prayer',null)">الصلاة</button>
+    <button onclick="showPage('faq',null)">الفتاوى</button>
+  </div>
+  <div class="footer-social">
+    <a class="social-btn" href="#" title="تويتر">𝕏</a>
+    <a class="social-btn" href="#" title="يوتيوب">▶</a>
+    <a class="social-btn" href="#" title="تيليغرام">✈</a>
+  </div>
+  <div class="footer-copy">إنشاء محمود عبد العزيز — جميع الحقوق محفوظة ١٤٤٦ هـ / 2025 م</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
